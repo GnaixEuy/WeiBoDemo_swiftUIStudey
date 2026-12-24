@@ -32,14 +32,16 @@ struct PostListView: View {
                     NavigationLink (destination: PostDetailView(post: post)){
                         EmptyView()
                     }
-                    .hidden()
+                    .opacity(0)     //用 hidden() 在新系统上点击无法跳转
                     .listRowInsets(EdgeInsets())        //调整view的四边边距
                     
                 }
                 .listRowInsets(EdgeInsets())        //调整view的四边边距
+                .listRowSeparator(.hidden)
 
             }
         }
+        .listStyle(.plain)      //新系统默认带圆角和边距，这里固定为通栏样式
 
         /*直接生成的方法    listROwInsets会失效
          List(postList.list, id: \.id){ post in

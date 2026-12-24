@@ -20,6 +20,7 @@ struct PostDetailView: View {
                 Text("评论\(i)")
             }
         }
+        .listStyle(.plain)
         .navigationBarTitle("\(post.name)的微博")
         //swiftUI的导航标题分为两种形式，inline -> 小型居中   large-> 大型居左 标题形式
         .navigationBarTitleDisplayMode(.inline)
