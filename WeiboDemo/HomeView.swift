@@ -22,19 +22,25 @@ struct HomeView: View {
     
     var body: some View {
         NavigationView{
-            GeometryReader{ geometry in
-                HScrollViewController(pageWidth: geometry.size.width , contentSize: CGSize(width: geometry.size.width * 2, height: geometry.size.height), leftPercent: self.$leftPercent){
-                    HStack(spacing: 0){
-                        PostListView(category: .recommend)
-                            .frame(width: ScreenWidth)
-                        PostListView(category: .hot)
-                            .frame(width: ScreenWidth)
+            VStack(spacing: 0){
+                //新系统会把过宽的导航栏按钮收进「•••」，所以隐藏系统导航栏，直接放在内容上方
+                HomeNavigationBar(leftPercent: $leftPercent)
+                    .padding(.bottom, 5)
+                
+                GeometryReader{ geometry in
+                    HScrollViewController(pageWidth: geometry.size.width , contentSize: CGSize(width: geometry.size.width * 2, height: geometry.size.height), leftPercent: self.$leftPercent){
+                        HStack(spacing: 0){
+                            PostListView(category: .recommend)
+                                .frame(width: ScreenWidth)
+                            PostListView(category: .hot)
+                                .frame(width: ScreenWidth)
+                        }
                     }
                 }
             }
-            .navigationBarItems(leading: HomeNavigationBar(leftPercent: $leftPercent))
             .navigationBarTitle("首页")
             .navigationBarTitleDisplayMode(.inline)
+            .navigationBarHidden(true)
             .edgesIgnoringSafeArea(.bottom)
             //ScrollView 可以滚动内部view 缺省类型填滚动方向。  showsIndicators：是否显示提示logo 为了实现点击切换以及使用协议实现的将siwftUI包装成UIKit的方式实现
         }

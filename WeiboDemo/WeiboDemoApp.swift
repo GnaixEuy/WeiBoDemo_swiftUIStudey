@@ -11,9 +11,7 @@ import SwiftUI
 struct WeiboDemoApp: App {
     var body: some Scene {
         WindowGroup {
-            NavigationView{
-                HomeView()
-            }
+            HomeView()
         }
     }
 }
